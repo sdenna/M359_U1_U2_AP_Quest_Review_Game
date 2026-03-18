@@ -41,6 +41,65 @@
     .start-btn:hover { background:#2e2010; box-shadow:0 0 16px rgba(240,192,96,0.25); }
     .skip-link { font-size:13px; color:var(--text3); cursor:pointer; text-decoration:underline; display:block; }
     .skip-link:hover { color:var(--text2); }
+    .teacher-trigger { font-family:'Cinzel',serif; font-size:10px; letter-spacing:1px; color:var(--text3); cursor:pointer; display:inline-block; margin-top:1rem; padding:7px 18px; border:1px solid var(--border); border-radius:4px; background:var(--bg3); transition:color 0.15s,border-color 0.15s; }
+    .teacher-trigger:hover { color:var(--gold2); border-color:var(--gold2); }
+
+    /* ── Teacher Modal ── */
+    #teacher-modal { display:none; position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,0.88); align-items:flex-start; justify-content:center; padding:1.5rem; overflow-y:auto; }
+    #teacher-modal.open { display:flex; }
+    .teacher-card { background:#0e0c08; border:2px solid var(--gold2); border-radius:10px; padding:2rem; max-width:900px; width:100%; margin:auto; box-shadow:0 0 60px rgba(240,192,96,0.2); }
+    .teacher-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.4rem; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:1rem; }
+    .teacher-title { font-family:'Cinzel',serif; font-size:18px; color:var(--gold); letter-spacing:2px; }
+    .teacher-close { font-family:'Cinzel',serif; font-size:10px; letter-spacing:1px; background:var(--bg3); border:1.5px solid var(--border2); color:var(--text2); padding:8px 16px; border-radius:4px; cursor:pointer; }
+    .teacher-close:hover { border-color:var(--red); color:var(--red); }
+    .teacher-filter { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:1.2rem; align-items:center; }
+    .teacher-filter-label { font-family:'Cinzel',serif; font-size:10px; color:var(--text3); letter-spacing:1px; margin-right:4px; }
+    .filter-btn { font-family:'Cinzel',serif; font-size:9px; letter-spacing:1px; padding:6px 14px; border-radius:4px; cursor:pointer; border:1.5px solid var(--border); background:var(--bg3); color:var(--text2); transition:all 0.15s; }
+    .filter-btn.active { border-color:var(--gold2); color:var(--gold); background:#2e2010; }
+    .t-question { background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:1.2rem; margin-bottom:0.9rem; }
+    .t-question.diff-easy   { border-left:4px solid var(--easy-c); }
+    .t-question.diff-medium { border-left:4px solid var(--med-c);  }
+    .t-question.diff-hard   { border-left:4px solid var(--hard-c); }
+    .t-question.diff-boss   { border-left:4px solid var(--boss-c); }
+    .t-question.diff-fr     { border-left:4px solid var(--fr-c);   }
+    .t-q-meta { display:flex; gap:8px; align-items:center; margin-bottom:0.6rem; flex-wrap:wrap; }
+    .t-q-num { font-family:'Cinzel',serif; font-size:10px; color:var(--text3); }
+    .t-q-unit { font-family:'Cinzel',serif; font-size:9px; color:var(--blue); background:#0a0f20; border:1px solid #304070; padding:3px 8px; border-radius:3px; }
+    .t-q-diff { font-family:'Cinzel',serif; font-size:9px; padding:3px 8px; border-radius:3px; }
+    .t-q-text { font-size:15px; color:var(--text); margin-bottom:0.6rem; white-space:pre-wrap; line-height:1.6; }
+    .t-q-code { background:#060504; border:1px solid var(--border); border-left:2px solid var(--gold2); border-radius:4px; padding:0.6rem 0.8rem; font-family:'Courier New',monospace; font-size:13px; color:#c8e080; margin-bottom:0.6rem; white-space:pre; overflow-x:auto; }
+    .t-answer-box { background:#0a1808; border:1px solid #2a4a20; border-radius:4px; padding:0.6rem 0.9rem; margin-bottom:0.4rem; }
+    .t-answer-label { font-family:'Cinzel',serif; font-size:9px; color:var(--text3); letter-spacing:1px; margin-bottom:3px; }
+    .t-answer-val { font-size:15px; color:var(--green); white-space:pre-wrap; font-family:'Courier New',monospace; }
+    .t-q-choices { margin-bottom:0.5rem; }
+    .t-choice { font-size:14px; color:var(--text2); padding:2px 0; }
+    .t-choice.correct-choice { color:var(--green); }
+    .t-explanation { font-size:13px; color:var(--text2); font-style:italic; line-height:1.55; margin-top:0.4rem; }
+    .t-rubric-box { background:#001520; border:1px solid #204060; border-radius:4px; padding:0.6rem 0.9rem; font-size:13px; color:var(--blue); line-height:1.55; margin-bottom:0.4rem; }
+    .t-pw-wrap { display:flex; flex-direction:column; align-items:center; gap:14px; padding:2.5rem 1rem; }
+    .t-pw-label { font-family:'Cinzel',serif; font-size:13px; letter-spacing:2px; color:var(--text2); }
+    .t-pw-input { background:#0a0804; border:1.5px solid var(--border); color:var(--gold); font-family:monospace; font-size:18px; padding:11px 18px; border-radius:4px; outline:none; width:220px; text-align:center; letter-spacing:3px; }
+    .t-pw-input:focus { border-color:var(--gold2); }
+    .t-pw-btn { font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px; background:var(--bg3); border:2px solid var(--gold2); color:var(--gold); padding:11px 30px; border-radius:4px; cursor:pointer; }
+    .t-pw-btn:hover { background:#2e2010; }
+    .t-pw-error { font-size:15px; color:var(--red); display:none; margin-top:-4px; }
+    .t-note { font-size:13px; color:var(--text3); text-align:center; margin-top:0.5rem; font-style:italic; }
+
+    /* ── FR Self-grading panel ── */
+    .self-grade-panel { background:#001a0a; border:1.5px solid #2a6040; border-radius:6px; padding:1rem 1.2rem; margin-top:0.8rem; }
+    .sg-title { font-family:'Cinzel',serif; font-size:12px; letter-spacing:1px; color:var(--green); margin-bottom:0.8rem; }
+    .sg-intro { font-size:16px; color:var(--text2); margin-bottom:0.8rem; line-height:1.55; font-style:italic; }
+    .sg-checklist { list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:1rem; }
+    .sg-item { display:flex; align-items:flex-start; gap:10px; font-size:17px; color:var(--text); line-height:1.5; cursor:pointer; }
+    .sg-item input[type=checkbox] { width:18px; height:18px; margin-top:3px; accent-color:var(--green); flex-shrink:0; cursor:pointer; }
+    .sg-item.checked { color:var(--green); }
+    .sg-item.checked input { accent-color:var(--green); }
+    .sg-score-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .sg-score { font-family:'Cinzel',serif; font-size:12px; color:var(--text2); }
+    .sg-score-val { font-family:'Cinzel',serif; color:var(--gold); font-size:18px; }
+    .sg-mark-btn { font-family:'Cinzel',serif; font-size:9px; letter-spacing:1px; background:#0a2010; border:1.5px solid var(--green); color:var(--green); padding:8px 16px; border-radius:4px; cursor:pointer; transition:background 0.15s; }
+    .sg-mark-btn:hover { background:#142818; }
+    .sg-mark-btn:disabled { opacity:0.4; cursor:default; }
 
     /* ── Game ── */
     #game-wrapper { display:none; position:relative; z-index:10; }
@@ -159,26 +218,67 @@
 <body>
 <canvas id="confetti-canvas"></canvas>
 
+<!-- Teacher Modal -->
+<div id="teacher-modal">
+  <div class="teacher-card">
+    <div id="teacher-pw-view">
+      <div class="teacher-header">
+        <div class="teacher-title">🔐 TEACHER MODE</div>
+        <button class="teacher-close" onclick="closeTeacherModal()">CLOSE ✕</button>
+      </div>
+      <div class="t-pw-wrap">
+        <div class="t-pw-label">ENTER PASSWORD</div>
+        <input class="t-pw-input" type="password" id="teacher-pw" placeholder="••••••" autocomplete="off"
+          onkeydown="if(event.key==='Enter')checkTeacherPw()" />
+        <div class="t-pw-error" id="teacher-pw-error">Incorrect password. Try again.</div>
+        <button class="t-pw-btn" onclick="checkTeacherPw()">ENTER</button>
+        <div class="t-note">Authorized personnel only</div>
+      </div>
+    </div>
+    <div id="teacher-content-view" style="display:none">
+      <div class="teacher-header">
+        <div class="teacher-title">📋 TEACHER MODE — All Questions &amp; Answers</div>
+        <button class="teacher-close" onclick="closeTeacherModal()">CLOSE ✕</button>
+      </div>
+      <div class="teacher-filter">
+        <span class="teacher-filter-label">SHOW:</span>
+        <button class="filter-btn active" onclick="filterTeacher('all',this)">All (24)</button>
+        <button class="filter-btn" onclick="filterTeacher('easy',this)">Traveler</button>
+        <button class="filter-btn" onclick="filterTeacher('medium',this)">Knight</button>
+        <button class="filter-btn" onclick="filterTeacher('hard',this)">Wizard</button>
+        <button class="filter-btn" onclick="filterTeacher('boss',this)">Boss</button>
+        <button class="filter-btn" onclick="filterTeacher('fr',this)">Scroll (FR)</button>
+      </div>
+      <div id="teacher-questions-list"></div>
+    </div>
+  </div>
+</div>
+
 <!-- Start Screen -->
-<div id="start-screen">
+<div id="start-screen" style="position:relative;">
   <div class="start-card">
     <div class="start-title">⚔ AP CSA QUEST PATH ⚔</div>
-    <div class="start-sub">Units 1 & 2 — Objects, Methods &amp; Iteration</div>
+    <div class="start-sub">Units 1 &amp; 2 — Objects, Methods &amp; Iteration</div>
     <hr class="start-divider" />
-    <label class="api-label" for="api-key-input">ANTHROPIC API KEY (optional)</label>
-    <div class="api-input-wrap">
-      <input class="api-input" type="password" id="api-key-input" placeholder="sk-ant-..." autocomplete="off" />
-      <button class="api-toggle" onclick="toggleApiVis()">&#128065;</button>
-    </div>
-    <div class="api-features">
-      With an API key you unlock:<br>
-      <strong>💡 HINT BUTTON</strong> — ask for a nudge before answering<br>
-      <strong>🔮 EXPLANATION</strong> — on-demand AI explanation after MC answers<br>
-      <strong>📜 FREE RESPONSE</strong> — write Java code, graded by AI
-    </div>
-    <p class="api-hint">Get a free key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>. Never stored — sent only to Anthropic.</p>
-    <button class="start-btn" onclick="startGame(false)">BEGIN YOUR QUEST</button>
-    <span class="skip-link" onclick="startGame(true)">Play without API key (MC only, no hints)</span>
+    <p style="font-size:16px;color:var(--text2);margin-bottom:1.4rem;line-height:1.7;font-style:italic;">
+      Journey through the realm of Java! Answer questions at each waypoint, write code on Scroll challenges, and use the provided rubric to grade your own work.
+    </p>
+    <button class="start-btn" onclick="startGame()">BEGIN YOUR QUEST</button>
+    <hr class="start-divider" style="margin:1.2rem 0 0.8rem;" />
+    <details style="text-align:left;">
+      <summary style="font-family:'Cinzel',serif;font-size:10px;letter-spacing:1px;color:var(--text3);cursor:pointer;padding:4px 0;">
+        ▸ OPTIONAL: Enable AI hints &amp; richer feedback (API key)
+      </summary>
+      <div style="margin-top:0.8rem;">
+        <label class="api-label" for="api-key-input">ANTHROPIC API KEY</label>
+        <div class="api-input-wrap">
+          <input class="api-input" type="password" id="api-key-input" placeholder="sk-ant-..." autocomplete="off" />
+          <button class="api-toggle" onclick="toggleApiVis()">&#128065;</button>
+        </div>
+        <p class="api-hint" style="margin-bottom:0;">Unlocks 💡 Hints, 🔮 AI explanations, and AI grading of free-response. Get a key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>.</p>
+      </div>
+    </details>
+  <div style="text-align:center;margin-top:0.5rem;"><span class="teacher-trigger" onclick="openTeacherModal()">⚙ TEACHER MODE</span></div>
   </div>
 </div>
 
@@ -949,7 +1049,7 @@ async function requestExplanation(){
   const fb=document.getElementById('feedback-box');
 
   if(apiKey){
-    fb.className='feedback-box loading';fb.textContent='🔮 The Oracle explains... ⟳';fb.style.display='block';
+    fb.className='feedback-box loading';fb.textContent='🔮 Loading explanation...';fb.style.display='block';
     const isCorrect=prev&&prev.cls==='correct';
     const selectedIdx=prev?prev.selected:q.correct;
     try{
@@ -995,24 +1095,20 @@ async function submitFR(){
   }
   const q=QUESTIONS[currentQ];
   const submitBtn=document.getElementById('submit-btn');
-  submitBtn.disabled=true;submitBtn.textContent='GRADING...';
   document.getElementById('hint-btn').style.display='none';
-  const fb=document.getElementById('feedback-box');
-  fb.className='feedback-box loading';fb.textContent='📜 The Oracle reviews your code... ⟳';fb.style.display='block';
 
   if(!apiKey){
-    answered[currentQ]=true;score++;updateScore();
-    markNodeDone(currentQ,'partial');
-    const fbText='No API key — self-check mode.\n\nRubric: '+q.rubric+'\n\nCompare your code to the sample answer shown below.';
-    fb.className='feedback-box partial';fb.textContent=fbText;
-    feedbacks[currentQ]={cls:'partial',text:fbText,studentCode:code};
+    // Self-grading mode — show rubric checklist and sample answer immediately
     submitBtn.style.display='none';
-    if(currentQ<QUESTIONS.length-1)document.getElementById('next-btn').style.display='inline-block';
-    // Show sample answer without re-rendering
-    showSampleAnswer(q,code);
-    checkWin();
+    document.getElementById('feedback-box').style.display='none';
+    showSelfGradePanel(q,code);
     return;
   }
+
+  // API grading path — show loading state
+  submitBtn.disabled=true;submitBtn.textContent='CHECKING...';
+  const fb=document.getElementById('feedback-box');
+  fb.className='feedback-box loading';fb.textContent='📜 Preparing feedback...';fb.style.display='block';
 
   try{
     const prompt=`You are a helpful AP Computer Science A teacher grading a student's Java code.
@@ -1058,12 +1154,12 @@ Write 4-6 sentences for a high school student. Begin with exactly one word: CORR
   }
 }
 
-// Append sample answer below editor without full re-render
+// Lock textarea and show sample answer (used after API grading)
 function showSampleAnswer(q,code){
   const inputArea=document.getElementById('q-input-area');
-  if(inputArea.querySelector('.sample-answer-block')) return; // already shown
+  if(inputArea.querySelector('.sample-answer-block')) return;
   const ta=document.getElementById('fr-textarea');
-  if(ta){ta.disabled=true;ta.value=code;} // lock the textarea with student's code
+  if(ta){ta.disabled=true;ta.value=code;}
   const wrap=document.getElementById('fr-textarea')?.closest('.editor-wrap');
   if(wrap) wrap.classList.add('disabled');
   const refLbl=document.createElement('div');
@@ -1072,6 +1168,116 @@ function showSampleAnswer(q,code){
   refLbl.textContent='SAMPLE ANSWER:';
   const sp=document.createElement('pre');sp.className='code-block';sp.style.marginTop='4px';sp.textContent=q.sampleAnswer||'';
   inputArea.appendChild(refLbl);inputArea.appendChild(sp);
+}
+
+// Self-grading panel — shown when no API key is present
+function showSelfGradePanel(q,code){
+  const inputArea=document.getElementById('q-input-area');
+  if(inputArea.querySelector('.self-grade-panel')) return;
+
+  // Lock the textarea
+  const ta=document.getElementById('fr-textarea');
+  if(ta){ta.disabled=true;ta.value=code;}
+  const wrap=ta?.closest('.editor-wrap');
+  if(wrap) wrap.classList.add('disabled');
+
+  // Parse rubric into bullet points for checkboxes
+  // Split on period, semicolon, or newline to get individual criteria
+  const rawRubric=q.rubric||'';
+  const points=rawRubric.split(/[.;\n]/).map(s=>s.trim()).filter(s=>s.length>4);
+
+  const panel=document.createElement('div');
+  panel.className='self-grade-panel';
+
+  const title=document.createElement('div');
+  title.className='sg-title';
+  title.textContent='📋 SELF-GRADE YOUR ANSWER';
+  panel.appendChild(title);
+
+  const intro=document.createElement('div');
+  intro.className='sg-intro';
+  intro.textContent='Check each item your code satisfies, then mark your score below.';
+  panel.appendChild(intro);
+
+  // Sample answer first
+  const saLabel=document.createElement('div');
+  saLabel.style.cssText='font-family:Cinzel,serif;font-size:10px;color:var(--text3);letter-spacing:1px;margin-bottom:4px;';
+  saLabel.textContent='SAMPLE ANSWER:';
+  panel.appendChild(saLabel);
+  const saPre=document.createElement('pre');
+  saPre.className='code-block';
+  saPre.style.marginBottom='1rem';
+  saPre.textContent=q.sampleAnswer||'';
+  panel.appendChild(saPre);
+
+  // Checklist
+  const list=document.createElement('ul');
+  list.className='sg-checklist';
+  points.forEach((pt,i)=>{
+    const li=document.createElement('li');
+    li.className='sg-item';
+    const cb=document.createElement('input');
+    cb.type='checkbox';
+    cb.id='sgcb'+i;
+    const lbl=document.createElement('label');
+    lbl.htmlFor='sgcb'+i;
+    lbl.textContent=pt;
+    lbl.style.cursor='pointer';
+    cb.addEventListener('change',()=>{
+      li.classList.toggle('checked',cb.checked);
+      updateSgScore(panel,points.length);
+    });
+    li.addEventListener('click',(e)=>{if(e.target!==cb){cb.checked=!cb.checked;cb.dispatchEvent(new Event('change'));}});
+    li.appendChild(cb);li.appendChild(lbl);
+    list.appendChild(li);
+  });
+  panel.appendChild(list);
+
+  // Score row
+  const scoreRow=document.createElement('div');
+  scoreRow.className='sg-score-row';
+  const scoreText=document.createElement('div');
+  scoreText.className='sg-score';
+  scoreText.innerHTML='Score: <span class="sg-score-val" id="sg-score-val">0 / '+points.length+'</span>';
+  const markBtn=document.createElement('button');
+  markBtn.className='sg-mark-btn';
+  markBtn.id='sg-mark-btn';
+  markBtn.textContent='MARK AS COMPLETE ✓';
+  markBtn.onclick=()=>markSelfGrade(q,code,points.length,panel,markBtn);
+  scoreRow.appendChild(scoreText);
+  scoreRow.appendChild(markBtn);
+  panel.appendChild(scoreRow);
+
+  inputArea.appendChild(panel);
+}
+
+function updateSgScore(panel,total){
+  const checked=panel.querySelectorAll('.sg-checklist input:checked').length;
+  const val=document.getElementById('sg-score-val');
+  if(val) val.textContent=checked+' / '+total;
+}
+
+function markSelfGrade(q,code,total,panel,btn){
+  const checked=panel.querySelectorAll('.sg-checklist input:checked').length;
+  const ratio=total>0?checked/total:0;
+  const cls=ratio>=0.8?'correct':ratio>=0.4?'partial':'wrong';
+  const label=ratio>=0.8?'CORRECT':'partial'===cls?'PARTIAL':'INCORRECT';
+
+  answered[currentQ]=ratio>=0.4; // partial+ counts as answered
+  if(ratio>=0.8){score++;updateScore();}
+  markNodeDone(currentQ,cls);
+
+  const fb=document.getElementById('feedback-box');
+  fb.className='feedback-box '+cls;
+  fb.textContent=label+': You checked '+checked+' of '+total+' rubric points. Compare your code carefully to the sample answer above.';
+  fb.style.display='block';
+  feedbacks[currentQ]={cls,text:fb.textContent,studentCode:code};
+
+  btn.disabled=true;
+  panel.querySelectorAll('.sg-checklist input').forEach(cb=>cb.disabled=true);
+  if(ratio<0.8) document.getElementById('try-again-btn').style.display='inline-block';
+  if(currentQ<QUESTIONS.length-1) document.getElementById('next-btn').style.display='inline-block';
+  checkWin();
 }
 
 // ── Try again FR ──
@@ -1139,10 +1345,10 @@ function showWin(){
 // ── Start ──
 function toggleApiVis(){const inp=document.getElementById('api-key-input');inp.type=inp.type==='password'?'text':'password';}
 
-function startGame(skipMode){
+function startGame(){
   const inp=document.getElementById('api-key-input');
-  apiKey=skipMode?'':(inp?inp.value.trim():'');
-  mcOnly=skipMode||!apiKey;
+  apiKey=inp?inp.value.trim():'';
+  mcOnly=!apiKey;
   QUESTIONS=buildQuestions();currentQ=0;score=0;
   answered=new Array(QUESTIONS.length).fill(null);
   feedbacks=new Array(QUESTIONS.length).fill(null);
@@ -1151,8 +1357,100 @@ function startGame(skipMode){
   document.getElementById('start-screen').style.display='none';
   document.getElementById('game-wrapper').style.display='block';
   const sub=document.getElementById('header-sub');
-  if(sub)sub.textContent=apiKey?'API key active — hints, on-demand explanations & AI-graded free response unlocked! 🔮':'Multiple choice mode — enter an API key on the start screen to unlock all features.';
+  if(sub)sub.textContent=apiKey?'API key active — hints, AI explanations & AI grading unlocked! 🔮':'Answer correctly to advance along the path!';
   buildQuestMap();renderQuestion();updateScore();
+}
+
+// ── Teacher mode ──
+const TEACHER_PASSWORDS=['Denna','DeSteph'];
+let teacherUnlocked=false;
+let teacherFilterDiff='all';
+
+function openTeacherModal(){
+  if(QUESTIONS.length===0) QUESTIONS=buildQuestions();
+  document.getElementById('teacher-modal').classList.add('open');
+  document.getElementById('teacher-pw-view').style.display='block';
+  document.getElementById('teacher-content-view').style.display='none';
+  const pwEl=document.getElementById('teacher-pw');
+  pwEl.value='';
+  document.getElementById('teacher-pw-error').style.display='none';
+  if(teacherUnlocked) showTeacherContent();
+  else setTimeout(()=>pwEl.focus(),100);
+}
+
+function closeTeacherModal(){
+  document.getElementById('teacher-modal').classList.remove('open');
+}
+
+function checkTeacherPw(){
+  const pw=document.getElementById('teacher-pw').value;
+  if(TEACHER_PASSWORDS.includes(pw)){
+    teacherUnlocked=true;
+    document.getElementById('teacher-pw-error').style.display='none';
+    showTeacherContent();
+  } else {
+    document.getElementById('teacher-pw-error').style.display='block';
+    document.getElementById('teacher-pw').value='';
+    document.getElementById('teacher-pw').focus();
+  }
+}
+
+function showTeacherContent(){
+  document.getElementById('teacher-pw-view').style.display='none';
+  document.getElementById('teacher-content-view').style.display='block';
+  renderTeacherQuestions();
+}
+
+function filterTeacher(diff,btn){
+  teacherFilterDiff=diff;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTeacherQuestions();
+}
+
+function renderTeacherQuestions(){
+  const list=document.getElementById('teacher-questions-list');
+  list.innerHTML='';
+  const DIFF_NAMES={easy:'TRAVELER',medium:'KNIGHT',hard:'WIZARD',boss:'BOSS',fr:'SCROLL'};
+  const DIFF_COLORS={easy:'var(--easy-c)',medium:'var(--med-c)',hard:'var(--hard-c)',boss:'var(--boss-c)',fr:'var(--fr-c)'};
+  QUESTIONS.forEach((q,i)=>{
+    if(teacherFilterDiff!=='all'&&q.diff!==teacherFilterDiff) return;
+    const card=document.createElement('div');
+    card.className='t-question diff-'+q.diff;
+    // Meta row
+    const meta=document.createElement('div');meta.className='t-q-meta';
+    const numEl=document.createElement('span');numEl.className='t-q-num';numEl.textContent='Q '+(i+1);
+    const unitEl=document.createElement('span');unitEl.className='t-q-unit';unitEl.textContent=q.unit;
+    const diffEl=document.createElement('span');diffEl.className='t-q-diff';
+    diffEl.textContent=DIFF_NAMES[q.diff]||q.diff;
+    diffEl.style.cssText='color:'+DIFF_COLORS[q.diff]+';border:1px solid '+DIFF_COLORS[q.diff]+';background:transparent;padding:3px 8px;border-radius:3px;';
+    meta.appendChild(numEl);meta.appendChild(unitEl);meta.appendChild(diffEl);
+    card.appendChild(meta);
+    // Text
+    const textEl=document.createElement('div');textEl.className='t-q-text';textEl.textContent=q.text;
+    card.appendChild(textEl);
+    // Code
+    if(q.code){const codeEl=document.createElement('pre');codeEl.className='t-q-code';codeEl.textContent=q.code;card.appendChild(codeEl);}
+    if(q.diff==='fr'){
+      const rlbl=document.createElement('div');rlbl.className='t-answer-label';rlbl.style.marginBottom='3px';rlbl.textContent='GRADING RUBRIC:';
+      card.appendChild(rlbl);
+      const rbox=document.createElement('div');rbox.className='t-rubric-box';rbox.textContent=q.rubric||'';card.appendChild(rbox);
+      const albl=document.createElement('div');albl.className='t-answer-label';albl.style.marginTop='8px';albl.textContent='SAMPLE ANSWER:';card.appendChild(albl);
+      const abox=document.createElement('div');abox.className='t-answer-box';
+      const aval=document.createElement('div');aval.className='t-answer-val';aval.textContent=q.sampleAnswer||'';
+      abox.appendChild(aval);card.appendChild(abox);
+    } else {
+      const choicesDiv=document.createElement('div');choicesDiv.className='t-q-choices';
+      (q.choices||[]).forEach((ch,ci)=>{
+        const c=document.createElement('div');c.className='t-choice'+(ci===q.correct?' correct-choice':'');
+        c.textContent=['A','B','C','D'][ci]+') '+ch+(ci===q.correct?' ✓':'');
+        choicesDiv.appendChild(c);
+      });
+      card.appendChild(choicesDiv);
+      if(q.explanation){const expEl=document.createElement('div');expEl.className='t-explanation';expEl.textContent='💡 '+q.explanation;card.appendChild(expEl);}
+    }
+    list.appendChild(card);
+  });
 }
 
 function restartGame(){
